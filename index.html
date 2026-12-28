@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Better Shortcuts Widget: Support</title>
+<style>
+body{font:17px/1.5 -apple-system,system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#111}
+h1{font-size:30px}h2{font-size:20px;margin-top:32px}
+code{font-size:15px}
+@media (prefers-color-scheme:dark){body{background:#000;color:#eee}a{color:#7a8aff}}
+</style>
+</head>
+<body>
+<h1>Better Shortcuts Widget</h1>
+<p>A Home Screen widget of tiles that show the state of your own shortcuts from Apple's Shortcuts app: each tile
+shows what its shortcut last reported (on or off, a short text, a color) and marks it as outdated once it expires.
+A tap on a tile runs the shortcut right on the Home Screen. Two tiles need no shortcut: <b>VPN</b> (whether a VPN
+is connected) and <b>Low Power Mode</b>. Needs iOS 27 or later.</p>
+
+<h2>Set up</h2>
+<ol>
+<li>In the Shortcuts app, make a shortcut that does what you want, for example turns a lamp on or off.</li>
+<li>As its last step, add <b>Set Tile State</b> from Better Shortcuts. Type the tile's name exactly like the
+shortcut's name, and fill in what the tile should show: on or off, a short text, a color, and, if the state goes
+out of date, for how many minutes it stays valid. Use the shortcut's own result for it (for example, an
+<b>If</b> that checks whether the lamp is now on).</li>
+<li>Run the shortcut once. The tile appears in Better Shortcuts, where you can give it a color and a symbol.</li>
+<li>Add the widget: touch and hold the Home Screen → <b>Edit</b> → <b>Add Widget</b> → Better Shortcuts.</li>
+<li>Touch and hold the widget → <b>Edit Widget</b>, and pick a shortcut for each tile.</li>
+<li>Tap a tile: the shortcut runs in place, and the tile shows the state it reports.</li>
+<li>Lock Screen: add a Better Shortcuts widget to the Lock Screen and pick one tile. Control Center: add a Better
+Shortcuts control and pick one tile; it shows that tile's state.</li>
+</ol>
+
+<h2>Questions</h2>
+<p><b>Why iOS 27?</b> iOS 27 is the first version that lets apps' widgets run your shortcuts in place, without
+opening any app. Before it, only Apple's own Shortcuts widget could do that, and it shows no state.</p>
+<p><b>Why does a Control Center control open the app?</b> iOS does not let a Control Center control run a
+shortcut in place. The tap opens Better Shortcuts, which asks the Shortcuts app to run the shortcut with the same
+name as the tile; Shortcuts then brings you back to the app. A control of a built-in tile (VPN, Low Power Mode)
+only opens the app; no shortcut runs.</p>
+<p><b>A tile shows an old state.</b> Only your shortcut knows the state, and the tile changes when the shortcut
+reports it with <b>Set Tile State</b>. If something else changed it (another app, a timer, a person), the tile
+does not know until the shortcut runs again. iOS also limits how often a widget refreshes on its own, so a widget
+may lag a few minutes behind. If you set how many minutes a state stays valid, the tile marks it as outdated after
+that time instead of showing it as current.</p>
+<p><b>The tile does not change after a tap.</b> Check that <b>Set Tile State</b> is the last step of the shortcut
+and that the tile name there is spelled exactly like the shortcut's name.</p>
+<p><b>What do the VPN and Low Power Mode tiles show?</b> They read the state themselves on the iPhone: whether a
+VPN tunnel is connected, and whether Low Power Mode is on. To put one on the widget, touch and hold the widget →
+<b>Edit Widget</b> and choose it under <b>State of 1, 2, …</b>. You can still pick a shortcut for that tile, for
+example one that switches your VPN.</p>
+<p><b>Does anything leave my iPhone?</b> No. The app has no account, makes no network requests of its own and
+collects no data. <a href="privacy/">Privacy Policy</a>.</p>
+
+<h2>Contact</h2>
+<p><a href="https://github.com/siriusfreak/better-shortcuts-widget/issues">Open an issue on GitHub</a></p>
+</body>
+</html>
